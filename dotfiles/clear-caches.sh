@@ -7,4 +7,6 @@ echo "Clearing Docker cache..."
 docker system prune -af --volumes
 echo "Clearing Prek cache..."
 prek cache clean
+echo "Clearing npm cache..."
+npm cache clean --force
 echo "Caches cleared!"
