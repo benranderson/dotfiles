@@ -1,14 +1,14 @@
 #!/bin/bash
 ############################
 # makesymlinks.sh
-# This script creates symlinks from the home directory to any desired dotfiles in ~/dotfiles
+# Create home-directory symlinks for the files in this repository's dotfiles directory.
 ############################
 
 ########## Variables
 
-# current working directory
+# repository directory
 basedir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-# dotfiles directory
+# files to link
 dir=${basedir}/dotfiles
 # old dotfiles backup directory
 olddir=~/dotfiles_old
@@ -20,9 +20,9 @@ echo "Creating $olddir for backup of any existing dotfiles in ~"
 mkdir -p $olddir
 echo "...done"
 
-# change to the dotfiles directory
+# change to the directory containing the files to link
 echo "Changing to the $dir directory"
-cd $dir
+cd "$dir"
 echo "...done"
 
 # move any existing dotfiles in homedir to dotfiles_old directory, then create symlinks 

@@ -1,21 +1,30 @@
-#
-# Executes commands at the start of an interactive session.
-#
+# set the prompt to pure
+autoload -U promptinit; promptinit
+prompt pure
 
-# activate homebrew
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# enable command completion provided by zsh-completions
+if type brew &>/dev/null; then
+    FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
 
-# source Prezto
-if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
-  source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
+    autoload -Uz compinit
+    compinit
 fi
 
-# ensure packages are only installed in an active virtual environment
-export PIP_REQUIRE_VIRTUALENV=true
-export PATH="$PATH:/Users/benranderson/.local/bin:/Users/benranderson/dev/github/personal/dotfiles/bin"
+# enable command auto-suggestions provided by zsh-autosuggestions
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# enable syntax highlighting provided by zsh-syntax-highlighting
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# enable command history search provided by zsh-history-substring-search
+source /opt/homebrew/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+zmodload zsh/terminfo
+bindkey "$terminfo[kcuu1]" history-substring-search-up
+bindkey "$terminfo[kcud1]" history-substring-search-down
+
 
 # aliases
-# swtich to branch
+# switch to branch
 alias gs="git switch"
 # switch to new branch
 alias gnb="git switch -c"
@@ -47,45 +56,11 @@ alias plo="uv pip list --outdated"
 alias gfp="git fetch --prune"
 # list commit messages since branch creation
 alias glc='git log --oneline --format="- %s" main..'
-# open terminal a current working directory
+# open terminal in current working directory
 alias term="open -a Terminal"
-# run script to open work apps
-alias work="./.work.sh"
-# run script to update tools
-alias update="./.update-tools.sh"
-# run script to clear caches
-alias clearcaches="./.clear-caches.sh"
 # run pre-commit hooks on all files
 alias pra="prek run --all-files"
 # get ip address of primary network interface
 alias gip="ipconfig getifaddr en0"
 # run learn AI learning system in pi
 alias learn='cd ~/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Vault/π/learn && pi'
-
-# pip zsh completion
-function _pip_completion {
-  local words cword
-  read -Ac words
-  read -cn cword
-  reply=( $( COMP_WORDS="$words[*]" \
-             COMP_CWORD=$(( cword-1 )) \
-             PIP_AUTO_COMPLETE=1 $words[1] 2>/dev/null ))
-}
-compctl -K _pip_completion pip
-
-# configure SnowSQL
-alias snowsql=/Applications/SnowSQL.app/Contents/MacOS/snowsql
-
-# configure AWS CLI
-export PATH="/Users/benranderson/Documents/dev/github/dev-tools:$PATH"
-
-# configure ruby
-export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
-
-# configure postgresql
-export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
-
-# configure nvm (lazy-loaded for faster shell startup)
-export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
