@@ -65,6 +65,8 @@ alias term="open -a Terminal"
 alias update="${(q)HOME}/.update-tools.sh"
 # run the work script
 alias work="${(q)HOME}/.work.sh"
+# run the clear caches script
+alias clearcaches="${(q)HOME}/.clear-caches.sh"
 # run pre-commit hooks on all files
 alias pra="prek run --all-files"
 # get ip address of primary network interface
