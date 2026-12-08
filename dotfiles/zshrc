@@ -73,3 +73,7 @@ alias pra="prek run --all-files"
 alias gip="ipconfig getifaddr en0"
 # run learn AI learning system in pi
 alias learn='cd ~/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Vault/π/learn && pi'
+
+# configure nvm (lazy-loaded for faster shell startup)
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && source "/opt/homebrew/opt/nvm/nvm.sh"
