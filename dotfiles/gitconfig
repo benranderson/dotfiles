@@ -1,0 +1,26 @@
+[pull]
+	rebase = false
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = -version:refname
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+[push]
+	autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+	all = true
+[help]
+	autocorrect = prompt
+[commit]
+	verbose = true
+[core]
+	autocrlf = false
+	editor = nano

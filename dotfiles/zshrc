@@ -1,0 +1,75 @@
+# set the prompt to pure
+autoload -U promptinit; promptinit
+prompt pure
+
+# enable command completion provided by zsh-completions
+if type brew &>/dev/null; then
+    FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
+
+    autoload -Uz compinit
+    compinit
+fi
+
+# enable command auto-suggestions provided by zsh-autosuggestions
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# enable syntax highlighting provided by zsh-syntax-highlighting
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# enable command history search provided by zsh-history-substring-search
+source /opt/homebrew/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+zmodload zsh/terminfo
+[[ -n "$terminfo[kcuu1]" ]] && bindkey "$terminfo[kcuu1]" history-substring-search-up
+[[ -n "$terminfo[kcud1]" ]] && bindkey "$terminfo[kcud1]" history-substring-search-down
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+bindkey '^[OA' history-substring-search-up
+bindkey '^[OB' history-substring-search-down
+
+# aliases
+# switch to branch
+alias gs="git switch"
+# switch to new branch
+alias gnb="git switch -c"
+# create worktree and open it; branches off HEAD, or checks out $1 if it already exists
+gwa() { git worktree add ".worktrees/$1" && code ".worktrees/$1"; }
+# remove worktree and branch; extra args pass to git worktree remove, e.g. gwr foo --force
+gwr() { local b=$1; shift; git worktree remove "$@" ".worktrees/$b" && git branch -d "$b"; }
+# stage and commit all changes
+alias gac="git add -A && uv run git commit -m"
+# pull updates from origin
+alias gpl="git pull"
+# push all changes, including tags, to origin
+alias gp="git push --follow-tags"
+# delete local branch
+alias gdb="git branch -D"
+# delete online branch
+alias gdob="git push origin -d"
+# rename branch
+alias grb="git branch -m"
+# rebase current branch on main branch
+alias grm="git rebase main"
+# undo last commit
+alias guc="git reset --soft HEAD~1"
+# list commits on current branch since main
+alias lsc="git --no-pager log main..HEAD --oneline"
+# list outdated python packages
+alias plo="uv pip list --outdated"
+# remove information on branches that were deleted on origin
+alias gfp="git fetch --prune"
+# list commit messages since branch creation
+alias glc='git log --oneline --format="- %s" main..'
+# open terminal in current working directory
+alias term="open -a Terminal"
+# run the update script
+alias update="${(q)HOME}/.update-tools.sh"
+# run the clear caches script
+alias clearcaches="${(q)HOME}/.clear-caches.sh"
+# run pre-commit hooks on all files
+alias pra="prek run --all-files"
+# get ip address of primary network interface
+alias gip="ipconfig getifaddr en0"
+
+# configure nvm (lazy-loaded for faster shell startup)
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && source "/opt/homebrew/opt/nvm/nvm.sh"
